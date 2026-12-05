@@ -1,0 +1,59 @@
+{
+    "name": "flowabbit/flowabbit-php",
+    "description": "Flowabbit logistics open API PHP SDK",
+    "type": "library",
+    "license": "Apache-2.0",
+    "keywords": [
+        "flowabbit",
+        "logistics",
+        "sdk",
+        "open-api",
+        "tms"
+    ],
+    "homepage": "https://flowabbit.com/",
+    "authors": [
+        {
+            "name": "FLOWABBIT PTE. LTD.",
+            "homepage": "https://flowabbit.com/",
+            "role": "Maintainer"
+        }
+    ],
+    "support": {
+        "source": "https://github.com/flowabbit/flowabbit-php",
+        "issues": "https://github.com/flowabbit/flowabbit-php/issues"
+    },
+    "require": {
+        "php": ">=7.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^8.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Flowabbit\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Flowabbit\\Tests\\": "tests/"
+        }
+    },
+    "archive": {
+        "exclude": [
+            "/.github",
+            "/tests",
+            "/vendor",
+            "/phpunit.xml.dist",
+            "/.gitattributes",
+            "/.gitignore",
+            "*.lock",
+            ".phpunit.result.cache"
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit tests/"
+    }
+}
