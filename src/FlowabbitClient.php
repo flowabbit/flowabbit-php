@@ -36,7 +36,7 @@ class FlowabbitClient
      */
     private const API_PREFIX = '/api/v1';
 
-    const SDK_VERSION = '1.0.0';
+    const SDK_VERSION = '1.1.0';
 
     /** A download may answer with a redirect to a short-lived signed storage link. */
     private const MAX_REDIRECTS = 5;

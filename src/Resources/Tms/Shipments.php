@@ -6,7 +6,7 @@ use Flowabbit\ApiResponse;
 use Flowabbit\FlowabbitClient;
 
 /**
- * TMS shipments resource: create, modify, query, get and cancel (labels:
+ * TMS shipments resource: create, modify, query, get, cancel and split (labels:
  * ``$client->doc()->documents()``).
  */
 class Shipments
@@ -114,6 +114,39 @@ class Shipments
             '/tms/shipments/' . Paths::segment('shipmentId', $shipmentId) . '/cancel',
             null,
             true
+        );
+    }
+
+    /**
+     * POST /tms/shipments/{id}/split.
+     *
+     * Split a shipment by package into new shipments before it is handed over
+     * to the carrier. ``$body['groups']`` lists the package numbers (from 1) of
+     * each new shipment, in order; the optional ``$body['reference_nos']``
+     * gives each new shipment its ``reference_no`` (default
+     * ``<original reference_no>-<group number>``) and the optional
+     * ``$body['item_packages']`` assigns a package to declared items that have
+     * none. Each new shipment is quoted and charged; an original shipment that
+     * is still active goes into cancellation and is refunded when the
+     * cancellation completes. The response lists the new shipment IDs in group
+     * order.
+     *
+     * Never retried automatically: a lost response may hide a split that
+     * succeeded, and repeating it returns ``SHIPMENT_SPLIT_ALREADY``; read the
+     * shipment with ``get()`` before trying again.
+     *
+     * @param string $shipmentId
+     * @param array  $body
+     *
+     * @return ApiResponse
+     */
+    public function split($shipmentId, array $body)
+    {
+        return $this->client->internalRequest(
+            'POST',
+            '/tms/shipments/' . Paths::segment('shipmentId', $shipmentId) . '/split',
+            $body,
+            false
         );
     }
 

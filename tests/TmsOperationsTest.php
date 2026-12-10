@@ -26,6 +26,7 @@ class TmsOperationsTest extends TestCase
     {
         $ids = array('shipment_ids' => array('shp_1', 'shp_2'));
         $remove = array('shipment_ids' => array('shp_1'), 'reason' => 'not_handed');
+        $split = array('groups' => array(array(1), array(2, 3)), 'reference_nos' => array('R1-A', 'R1-B'));
         return array(
             'get_me' => array(function ($c) {
                 return $c->me();
@@ -51,6 +52,9 @@ class TmsOperationsTest extends TestCase
             'cancel_shipment' => array(function ($c) {
                 return $c->tms()->shipments()->cancel('shp_1');
             }, 'POST', '/tms/shipments/shp_1/cancel', null, true),
+            'split_shipment' => array(function ($c) use ($split) {
+                return $c->tms()->shipments()->split('shp_1', $split);
+            }, 'POST', '/tms/shipments/shp_1/split', $split, false),
             'query_trackers' => array(function ($c) {
                 return $c->tms()->trackers()->query(array('tracking_nos' => array('T1')));
             }, 'POST', '/tms/trackers/query', array('tracking_nos' => array('T1')), true),

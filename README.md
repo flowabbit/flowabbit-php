@@ -148,6 +148,7 @@ Automatic retries (network error, 429, 5xx) follow the last column; the OAuth to
 | `query_shipments` | `POST /tms/shipments/query` | `$client->tms()->shipments()->query($body)` | yes (read-only) |
 | `get_shipment` | `GET /tms/shipments/{id}` | `$client->tms()->shipments()->get($shipmentId)` | yes |
 | `cancel_shipment` | `POST /tms/shipments/{id}/cancel` | `$client->tms()->shipments()->cancel($shipmentId)` | yes (a repeated cancel returns the current status) |
+| `split_shipment` | `POST /tms/shipments/{id}/split` | `$client->tms()->shipments()->split($shipmentId, $body)` | never (a repeated split returns `SHIPMENT_SPLIT_ALREADY`) |
 | `query_trackers` | `POST /tms/trackers/query` | `$client->tms()->trackers()->query($body)` | yes (read-only) |
 | `request_manifest` | `POST /tms/shipments/manifest` | `$client->tms()->manifests()->request($body)` | yes (a manifested or scheduled shipment returns its `manifest_no` again) |
 | `list_manifests` | `GET /tms/manifests` | `$client->tms()->manifests()->list($query)` | yes |
@@ -244,7 +245,7 @@ Default is `$maxRetries=3`. Network errors, 429 and 5xx are retried for
 `GET`, `HEAD`, `DELETE` and `OPTIONS`, and for the `POST` operations whose
 replay cannot repeat an effect (see the Retried column under Operations).
 `POST /tms/shipments` is retried only when every entry carries a non-blank
-`reference_no`; modify and handover item removal are never retried.
+`reference_no`; modify, split and handover item removal are never retried.
 
 ### Runtime helpers (under `Flowabbit\Runtime`)
 
